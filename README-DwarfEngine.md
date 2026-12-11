@@ -1,3 +1,97 @@
+# Native WebGPU distribution v3 candidate
+
+The NG4 candidate is **dwarfengine-webgpu-v3**, maintained in this repository.
+It adds one strict import entry point for the four Linux x86_64 profiles:
+Dawn Debug/Release and wgpu-native Debug/Release. It imports prebuilt libraries;
+it never compiles Dawn, Tint, Naga or Rust during a consumer build.
+The old v2 Dawn path below remains an immutable rollback, with identical archives.
+
+Use the new entry point from a C++20 consumer:
+
+```cmake
+set(DWARFENGINE_WEBGPU_BACKEND dawn) # or wgpu, explicitly
+set(DWARFENGINE_DEPENDENCY_CACHE "/absolute/persistent/cache")
+include("/path/to/verified/distribution/cmake/DwarfEngineWebGPU.cmake")
+target_link_libraries(my_app PRIVATE webgpu)
+target_copy_webgpu_binaries(my_app)
+```
+
+Configure with `CMAKE_BUILD_TYPE=Debug` or `Release`. Multi-configuration generators
+require `DWARFENGINE_WEBGPU_CONFIGURATION` and are restricted to that configuration.
+Only Linux x86_64 GNU15.2.0 consumers are presently catalogued; unsupported profiles
+fail instead of substituting a package. The wgpu binary producer is the pinned
+upstream Rust CI (requested1.91); its manifest records that separately from the
+qualified GCC15.2 C++20 consumer. No native C++ wrapper is shipped for wgpu: use its
+matching C headers or a separately qualified application adapter.
+
+The manifest is itself hash-pinned in `packages.json`. Imports verify every file,
+exact inventory, containment, headers, library, backend/revision/configuration and
+consumer toolchain before creating targets. `DWARFENGINE_WEBGPU_PACKAGE_DIR` is an
+explicit developer override but must match the selected catalog manifest exactly.
+`DWARFENGINE_WEBGPU_ARCHIVE_URL` supports byte-identical offline mirrors only.
+
+## Reproduce the candidate without a long backend build
+
+Python3.11+, CMake3.24+ and internet access for the first fetch are required:
+
+```bash
+python3 -B tools/FetchWebGPU.py --output artifacts/inputs
+python3 -B tools/PrepareWebGPU.py --inputs artifacts/inputs --output artifacts/candidate
+# This must match the checked-in catalog; do not silently replace a released catalog.
+diff -u packages.json artifacts/candidate/packages.json
+python3 -B tools/PrepareWebGPU.py --wrapper-only --output artifacts/candidate
+```
+
+Use a fresh output directory; archives cannot be overwritten. Dawn archives are
+copied byte-for-byte from v2. wgpu shared libraries and matching headers/metadata are
+copied byte-for-byte from official v29.0.1.1 ZIPs; unneeded static archives are omitted.
+Both wgpu packages include native/header licenses, Cargo.lock, exact source recipes,
+139 lockfile dependency notice/metadata sets (a conservative build/platform superset),
+and pinned upstream supplements where crate bundles omit their license text.
+The CC0 hexf-parse crate supplies SPDX metadata without a separate license file.
+Archive headers, timestamps, ordering and gzip metadata are normalized; four output
+archive hashes have been reproduced locally. No claim of bit-reproducible compiler
+output is made for reused upstream binaries. Rebuilding upstream source is a separate
+explicit author task: see retained `tools/BuildDwarfDawn.py` and the shipped wgpu
+`provenance/wgpu-native/Makefile`, CI workflow, Cargo.lock and Rust toolchain records.
+
+The manually dispatched candidate workflow fetches and repackages these pins and
+checks the catalog; it never publishes or treats CI/no-GPU execution as VG evidence.
+
+## Owner qualification and publication gate
+
+From this repository, run the short complete standalone distribution matrix:
+
+```bash
+BUILD_JOBS=4 python3 -B tools/QualifyWebGPU.py --artifacts artifacts/ng4/candidate \
+  --output "artifacts/ng4/user-$(date -u +%Y%m%dT%H%M%SZ)"
+```
+
+This compiles only tiny independent native consumers/probes: four consumers, eight
+integrity/configuration controls and18 NG1 precision checks across four profiles.
+The fixture requires physical NVIDIA RTX3080/Vulkan595.112.07. It runs no engine
+suite, fetches no source and rebuilds no backend. Use a new output path each time.
+The `--targeted` option is development evidence only and does not replace the full
+owner-run matrix. Temporary extracts/builds are cleaned on success or failure.
+
+Current targeted consumer and visibility/renderer controls pass for all four
+profiles. Full owner-run matrix and draft publication remain owner gates.
+Dawn vec2u and wgpu u64 keep the coupled depth32/identity32 winner. Expected exact
+WGSL-extension rejection on wgpu is a diagnostic, not exact Dawn syntax support.
+The eight-ULP NG1 bound is unchanged. This small feasibility fixture does not replace
+the larger NG3 material corpus: wgpu hybrid requires Depth32Float there; Dawn retains
+its qualified Depth24Plus profile. Hybrid remains default-off/experimental and
+**NOT PERFORMANCE PROMOTED**. No Windows/macOS/browser/other GPU/API qualification,
+new engine backend integration or universal binary compatibility is implied.
+
+Release assets and candidate logs belong in ignored `artifacts/`, never in Git.
+Review the draft, checksums and qualification before publishing it. DwarfEngine's
+production pin stays on v2 until publication and separately authorized adoption;
+NG5/NG6 handle engine/library and wgpu integration. Never make a draft-only URL an
+ordinary engine build prerequisite.
+
+---
+
 # DwarfEngine pinned Dawn packages
 
 This fork retains upstream history and MIT notices. The DwarfEngine entry point is

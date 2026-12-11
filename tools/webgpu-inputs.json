@@ -1,0 +1,62 @@
+{
+  "Dawn-87400076-Linux-x86_64-GNU-15.2.0-Debug.tar.gz": {
+    "url": "https://github.com/SpilledMilkFactory/WebGPU-distribution/releases/download/dwarfengine-dawn-87400076-v2/Dawn-87400076-Linux-x86_64-GNU-15.2.0-Debug.tar.gz",
+    "sha256": "b92dc0f92adc9f0d3c2521d35cf22a82c1ae0fea148af5ba93043d174a0336f6",
+    "bytes": 173011095
+  },
+  "Dawn-87400076-Linux-x86_64-GNU-15.2.0-Release.tar.gz": {
+    "url": "https://github.com/SpilledMilkFactory/WebGPU-distribution/releases/download/dwarfengine-dawn-87400076-v2/Dawn-87400076-Linux-x86_64-GNU-15.2.0-Release.tar.gz",
+    "sha256": "64fcad4b631d515b0ea2e58e7914e611a5b70a9cbeac09d5896e5213393330a2",
+    "bytes": 7616921
+  },
+  "wgpu-linux-x86_64-debug.zip": {
+    "url": "https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-linux-x86_64-debug.zip",
+    "sha256": "befd2d5316e4008755b99056a6b330e727832e5813a21c5a8a66359f8369a300",
+    "bytes": 69373517
+  },
+  "wgpu-linux-x86_64-release.zip": {
+    "url": "https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-linux-x86_64-release.zip",
+    "sha256": "95a4d90c071005a98d03eab348beaa6b07e16eb00d1dcdb9f8348f75eb97ec5a",
+    "bytes": 15962605
+  },
+  "wgpu-source/LICENSE.MIT": {
+    "url": "https://raw.githubusercontent.com/gfx-rs/wgpu-native/6aed50955d934ac36049ba8d002034841633ae02/LICENSE.MIT",
+    "sha256": "c7fea58d1cfe49634cd92e54fc10a9d871f4b275321a4cd8c09e449122caaeb4",
+    "bytes": 1078
+  },
+  "wgpu-source/LICENSE.APACHE": {
+    "url": "https://raw.githubusercontent.com/gfx-rs/wgpu-native/6aed50955d934ac36049ba8d002034841633ae02/LICENSE.APACHE",
+    "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+    "bytes": 10173
+  },
+  "wgpu-source/Cargo.lock": {
+    "url": "https://raw.githubusercontent.com/gfx-rs/wgpu-native/6aed50955d934ac36049ba8d002034841633ae02/Cargo.lock",
+    "sha256": "9f780c3e7e792c19ae22e708cf899eb177b5696c9ab61215c6ae235adcecbdb0",
+    "bytes": 33756
+  },
+  "wgpu-source/Cargo.toml": {
+    "url": "https://raw.githubusercontent.com/gfx-rs/wgpu-native/6aed50955d934ac36049ba8d002034841633ae02/Cargo.toml",
+    "sha256": "19dcd681749325f7b5a8b12f524188d0cfa079ea1d76beb8f251e17bb77164cf",
+    "bytes": 3698
+  },
+  "wgpu-source/Makefile": {
+    "url": "https://raw.githubusercontent.com/gfx-rs/wgpu-native/6aed50955d934ac36049ba8d002034841633ae02/Makefile",
+    "sha256": "d42313face1519ba2a474d2c0b6832ee9578c081f867960d8459296ae0b9e66b",
+    "bytes": 7243
+  },
+  "wgpu-source/rust-toolchain.toml": {
+    "url": "https://raw.githubusercontent.com/gfx-rs/wgpu-native/6aed50955d934ac36049ba8d002034841633ae02/rust-toolchain.toml",
+    "sha256": "e99fdaaa2922d35780ca194f2a321357870b331842c6092653e61a3d42bad977",
+    "bytes": 29
+  },
+  "wgpu-source/.github/workflows/cd.yml": {
+    "url": "https://raw.githubusercontent.com/gfx-rs/wgpu-native/6aed50955d934ac36049ba8d002034841633ae02/.github/workflows/cd.yml",
+    "sha256": "4be70c1b873f21c2e087ae029008367cef4bfa7b12a32f2d4d3a038b8a60e48d",
+    "bytes": 15479
+  },
+  "wgpu-source/.gitmodules": {
+    "url": "https://raw.githubusercontent.com/gfx-rs/wgpu-native/6aed50955d934ac36049ba8d002034841633ae02/.gitmodules",
+    "sha256": "6f3a8b5c30242f73fc29b0145275f26e56b7ab9d130fdb0d6f4aa463e1e4bd2d",
+    "bytes": 219
+  }
+}

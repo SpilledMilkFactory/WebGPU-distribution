@@ -1,0 +1,38 @@
+{
+  "packages": [
+    {
+      "archive": "Dawn-87400076-Linux-x86_64-GNU-15.2.0-Debug.tar.gz",
+      "backend": "dawn",
+      "key": "dawn-Linux-x86_64-GNU-15.2.0-Debug",
+      "manifest_sha256": "ff71c671efd1865d8c3dba8c053ccbb800d28d58436ec737da3c006d50a17d20",
+      "revision": "874000768be3a2846d116820bd436e6fbce60bdc",
+      "sha256": "b92dc0f92adc9f0d3c2521d35cf22a82c1ae0fea148af5ba93043d174a0336f6"
+    },
+    {
+      "archive": "Dawn-87400076-Linux-x86_64-GNU-15.2.0-Release.tar.gz",
+      "backend": "dawn",
+      "key": "dawn-Linux-x86_64-GNU-15.2.0-Release",
+      "manifest_sha256": "408b16f0d140e5ebb3d719b77521edf58269bc6a97c5c390bdea6ac608ded2e1",
+      "revision": "874000768be3a2846d116820bd436e6fbce60bdc",
+      "sha256": "64fcad4b631d515b0ea2e58e7914e611a5b70a9cbeac09d5896e5213393330a2"
+    },
+    {
+      "archive": "WgpuNative-v29.0.1.1-Linux-x86_64-GNU-15.2.0-Debug.tar.gz",
+      "backend": "wgpu",
+      "key": "wgpu-Linux-x86_64-GNU-15.2.0-Debug",
+      "manifest_sha256": "fbbc64c852f43ce4dd8defc89052e07fa22d9130c32ed528956beb10c2777571",
+      "revision": "6aed50955d934ac36049ba8d002034841633ae02",
+      "sha256": "cf8a5d0bd57b022d4e9dab456117a3bfbb2fb988dc7efad26f4ba678b86e3f61"
+    },
+    {
+      "archive": "WgpuNative-v29.0.1.1-Linux-x86_64-GNU-15.2.0-Release.tar.gz",
+      "backend": "wgpu",
+      "key": "wgpu-Linux-x86_64-GNU-15.2.0-Release",
+      "manifest_sha256": "99641249c673d7780af23bcc76c6b5bc921e7f527f186bb56d5d3edee00d1633",
+      "revision": "6aed50955d934ac36049ba8d002034841633ae02",
+      "sha256": "5f2c0b1e3cf73ceb50de14791892f8fbc87f2805f3d51bdf2dffe06a655bd5e0"
+    }
+  ],
+  "release": "dwarfengine-webgpu-v3",
+  "schema": 1
+}

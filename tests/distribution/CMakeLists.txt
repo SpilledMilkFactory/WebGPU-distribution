@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.24)
+project(WebGPUDistributionTests NONE)
+include(CTest)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+foreach(case valid corrupt manifest backend configuration extra traversal cache)
+  add_test(NAME webgpu_distribution_${case} COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/Tests.py" ${case})
+  set_tests_properties(webgpu_distribution_${case} PROPERTIES TIMEOUT 30)
+endforeach()

@@ -1,0 +1,31 @@
+name: Pinned four-package WebGPU candidates (no publication)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact published backend bytes and lockfile notice inputs
+        run: python3 -B tools/FetchWebGPU.py --output artifacts/inputs
+      - name: Package four candidates without rebuilding backends
+        run: python3 -B tools/PrepareWebGPU.py --inputs artifacts/inputs --output artifacts/candidate
+      - name: Require committed catalog to match reproducible candidate
+        run: diff -u packages.json artifacts/candidate/packages.json
+      - name: Exercise import integrity controls without GPU claims
+        run: |
+          cmake -S tests/distribution -B artifacts/import-tests
+          ctest --test-dir artifacts/import-tests --output-on-failure
+      - name: Archive matching wrapper
+        run: python3 -B tools/PrepareWebGPU.py --wrapper-only --output artifacts/candidate
+      - name: Upload candidates for manual profile and physical GPU qualification
+        uses: actions/upload-artifact@v4
+        with:
+          name: WebGPU-Linux-four-package-candidate
+          path: artifacts/candidate/*
+          retention-days: 14
