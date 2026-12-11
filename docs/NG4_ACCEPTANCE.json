@@ -1,0 +1,27 @@
+{
+  "accepted": true,
+  "scope": "Linux x86_64 GNU15.2 C++20; RTX3080 Vulkan595.112.07",
+  "qualified_source_commit": "2e89c2037ae6619e08bbe36e17b81ea363c2504d",
+  "release_url": "https://github.com/SpilledMilkFactory/WebGPU-distribution/releases/tag/dwarfengine-webgpu-v3",
+  "user_run": "artifacts/ng4/user-20261211T210422Z",
+  "native_consumers": 4,
+  "integrity_tests": 8,
+  "precision_tests": 18,
+  "failures": 0,
+  "skipped": 0,
+  "public_assets_verified": 6,
+  "public_archive_consumers_verified": 4,
+  "production_engine_pin_changed": false,
+  "ng5_started": false,
+  "ng6_started": false,
+  "documentation_only_deltas": {
+    "README-DwarfEngine.md": {
+      "qualified_sha256": "8aaf7690c9c36fdc4dfec6122fd7477fb87eaf318e42486d89deca9ed6e61955",
+      "accepted_documentation_sha256": "22375e2edcc9ab22eb47739100e1677cde5eb4e96d9b1c3579633710d778f96f"
+    },
+    "docs/NG4.md": {
+      "qualified_sha256": "1d7d1a6883af4a009c2b7b6bbaabf1a5aa3078b64e32dd5c443f68113fa6882f",
+      "accepted_documentation_sha256": "bad12cb86b5a8b44fbd711b9e133f27dad50a277cefdfe681818a538e9cc98ef"
+    }
+  }
+}

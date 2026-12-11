@@ -1,6 +1,6 @@
-# Native WebGPU distribution v3 candidate
+# Native WebGPU distribution v3
 
-The NG4 candidate is **dwarfengine-webgpu-v3**, maintained in this repository.
+The published NG4 release is **dwarfengine-webgpu-v3**, maintained in this repository.
 It adds one strict import entry point for the four Linux x86_64 profiles:
 Dawn Debug/Release and wgpu-native Debug/Release. It imports prebuilt libraries;
 it never compiles Dawn, Tint, Naga or Rust during a consumer build.
@@ -74,8 +74,9 @@ suite, fetches no source and rebuilds no backend. Use a new output path each tim
 The `--targeted` option is development evidence only and does not replace the full
 owner-run matrix. Temporary extracts/builds are cleaned on success or failure.
 
-Current targeted consumer and visibility/renderer controls pass for all four
-profiles. Full owner-run matrix and draft publication remain owner gates.
+The complete owner matrix passes: four native consumers, eight import integrity
+controls and18 precision tests. The owner published v3; anonymous public downloads
+and four consumers of the shipped archives are verified.
 Dawn vec2u and wgpu u64 keep the coupled depth32/identity32 winner. Expected exact
 WGSL-extension rejection on wgpu is a diagnostic, not exact Dawn syntax support.
 The eight-ULP NG1 bound is unchanged. This small feasibility fixture does not replace
@@ -177,3 +178,29 @@ compile, link and execution. This does not qualify DwarfEngine Debug runtime/plu
 packaging, GPU/VG behavior, Windows/macOS, or wgpu-native parity. The existing legacy
 wgpu-native files remain in the wrapper; this release adds no newly qualified
 wgpu-native package. Build outputs remain release assets, never Git source files.
+
+
+## Published NG4 acceptance — 2026-12-11
+
+The owner completed the full matrix and published
+[dwarfengine-webgpu-v3](https://github.com/SpilledMilkFactory/WebGPU-distribution/releases/tag/dwarfengine-webgpu-v3).
+NG4 is **Verified Complete within Linux x86_64/GNU15.2 C++20,
+NVIDIA RTX3080/Vulkan595.112.07 distribution scope**. Owner integrity8/8,
+precision18/18 and four native consumers pass with no failures/skips or inventory
+discrepancies. Six published assets were freshly downloaded anonymously using the
+ordinary release URLs and matched the exact qualified hashes; four independent
+native consumers were rebuilt/run from the downloaded wrapper and each matching
+archive. Source/profile/package identity matches and disposable scratch is removed.
+
+The release retains only five required archives plus SHA256SUMS. Native backend
+archives, wrapper, catalog/manifests/licenses and source target
+2e89c2037ae6619e08bbe36e17b81ea363c2504d remain unchanged. The complete owner matrix
+and original failed/intermediate evidence remain retained in development records;
+no full suite was run by Codex. Earlier pending/draft statements are historical.
+
+No engine pin/backend, library algorithm, numerical tolerance, format, budget,
+trust/SDK or platform support change accompanies acceptance. wgpu NG3 hybrid keeps
+Depth32Float; experimental hybrid remains default-off and NOT PERFORMANCE PROMOTED.
+DwarfEngine production still consumes the published v2 prebuild until separately
+authorized NG5 adoption. NG5/NG6 remain unstarted; no wider-platform or engine-wgpu
+qualification is inferred. See DwarfEngine's NG4 evidence/publication verification.

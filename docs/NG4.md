@@ -1,6 +1,6 @@
 # NG4 four-artifact distribution handoff
 
-Status: **Draft candidate / awaiting owner complete qualification and publication.**
+Status: **Verified Complete within the recorded Linux distribution scope.**
 This work belongs to WebGPU-distribution. DwarfEngine continues to import a
 prebuilt distribution; no Dawn/Rust source build is added to its consumer graph.
 The production engine pin stays on published v2 pending separately qualified
@@ -62,3 +62,29 @@ GCC12.2, other GPU/API, whole-engine Debug or engine-wgpu integration claim foll
 The owner publishes only after reviewing the draft and providing complete evidence.
 NG5+ remain separately authorized work. See the matching DwarfEngine NG4 report for
 PLG/VG/D41 reconciliation, immutable source identity and user handoff status.
+
+
+## Published NG4 acceptance — 2026-12-11
+
+The owner completed the full matrix and published
+[dwarfengine-webgpu-v3](https://github.com/SpilledMilkFactory/WebGPU-distribution/releases/tag/dwarfengine-webgpu-v3).
+NG4 is **Verified Complete within Linux x86_64/GNU15.2 C++20,
+NVIDIA RTX3080/Vulkan595.112.07 distribution scope**. Owner integrity8/8,
+precision18/18 and four native consumers pass with no failures/skips or inventory
+discrepancies. Six published assets were freshly downloaded anonymously using the
+ordinary release URLs and matched the exact qualified hashes; four independent
+native consumers were rebuilt/run from the downloaded wrapper and each matching
+archive. Source/profile/package identity matches and disposable scratch is removed.
+
+The release retains only five required archives plus SHA256SUMS. Native backend
+archives, wrapper, catalog/manifests/licenses and source target
+2e89c2037ae6619e08bbe36e17b81ea363c2504d remain unchanged. The complete owner matrix
+and original failed/intermediate evidence remain retained in development records;
+no full suite was run by Codex. Earlier pending/draft statements are historical.
+
+No engine pin/backend, library algorithm, numerical tolerance, format, budget,
+trust/SDK or platform support change accompanies acceptance. wgpu NG3 hybrid keeps
+Depth32Float; experimental hybrid remains default-off and NOT PERFORMANCE PROMOTED.
+DwarfEngine production still consumes the published v2 prebuild until separately
+authorized NG5 adoption. NG5/NG6 remain unstarted; no wider-platform or engine-wgpu
+qualification is inferred. See DwarfEngine's NG4 evidence/publication verification.
